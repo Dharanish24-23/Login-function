@@ -1,0 +1,12 @@
+# Optional: run PostgreSQL without installing it.   docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ridex
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    volumes: [ridex_pg:/var/lib/postgresql/data]
+volumes:
+  ridex_pg:

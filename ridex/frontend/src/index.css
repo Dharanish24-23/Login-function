@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-surface text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl bg-surface border border-line px-4 py-3 text-[15px] text-ink
+           placeholder:text-[#9E9E9E] outline-none transition-colors duration-200
+           focus:border-brand focus:ring-2 focus:ring-brand/25 disabled:bg-subtle disabled:text-muted;
+  }
+  .field-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+  .btn-primary {
+    @apply w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-[15px] font-semibold text-ink
+           shadow-brand transition-all duration-200 hover:bg-brand-hover active:scale-[.99]
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium
+           text-ink transition-colors duration-200 hover:border-brand hover:bg-brand-soft/60 active:scale-[.99]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .card {
+    @apply rounded-2xl bg-surface border border-line shadow-card;
+  }
+}
+
+/* Login-only viewport-fit layout & spacing (leaves other pages untouched) */
+.login-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+.login-shell .login-brand-illustration {
+  max-height: 165px;
+  width: 100%;
+}
+.login-form label > span:first-child {
+  margin-bottom: 0.25rem;
+}
+.login-form .field {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.login-form .btn-primary {
+  padding-top: 0.6875rem;
+  padding-bottom: 0.6875rem;
+}
+.register-form label > span:first-child {
+  margin-bottom: 0.1875rem;
+}
+.register-form label > span:last-child:not(:first-child) {
+  margin-top: 0.125rem;
+  line-height: 1.25;
+}
+.register-form .field {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.register-form .btn-primary {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .login-shell {
+    min-height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+@media (min-width: 1024px) and (max-height: 780px) {
+  .login-shell .login-brand-panel {
+    padding: 1.5rem 2.5rem;
+  }
+  .login-shell .login-brand-hero {
+    gap: 1rem;
+  }
+  .login-shell .login-brand-illustration-wrap {
+    padding: 0.875rem;
+  }
+  .login-shell .login-brand-illustration {
+    max-height: 120px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 660px) {
+  .login-shell .login-brand-panel {
+    padding: 1.125rem 2.25rem;
+  }
+  .login-shell .login-brand-hero {
+    gap: 0.75rem;
+  }
+  .login-shell .login-brand-illustration-wrap {
+    padding: 0.75rem;
+  }
+  .login-shell .login-brand-illustration {
+    max-height: 98px;
+  }
+}
+@media (max-height: 780px) {
+  .login-shell .auth-dense {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .login-shell .auth-dense .login-header {
+    margin-bottom: 0.75rem;
+  }
+  .login-shell .auth-dense .register-form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+  }
+  .login-shell .auth-dense .register-form label > span:first-child {
+    margin-bottom: 0.125rem;
+  }
+  .login-shell .auth-dense .register-form .field {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+  }
+  .login-shell .auth-dense .register-form .btn-primary {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+  .login-shell .auth-dense .register-footer {
+    padding-top: 0.5rem;
+  }
+}
+@media (max-height: 680px) {
+  .login-shell .login-section {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .login-shell .login-header {
+    margin-bottom: 0.875rem;
+  }
+  .login-shell .auth-dense {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .login-shell .auth-dense .login-header {
+    margin-bottom: 0.625rem;
+  }
+  .login-shell .auth-dense .login-header h1 {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+  }
+}
+@media (max-width: 639px) and (max-height: 700px) {
+  .login-shell .auth-dense .login-card {
+    padding: 1rem;
+  }
+}
+@media (max-width: 639px) and (max-height: 640px) {
+  .login-shell .login-card {
+    padding: 1rem;
+  }
+  .login-form .field {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .login-form .btn-primary {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+}
+
+:focus-visible { outline: 2px solid #F4C430; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
